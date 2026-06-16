@@ -1,8 +1,8 @@
 schema_version: "1"
 id: linear
 name: Linear
-version: 0.1.0
-description: Linear MCP server for issue tracking, project management, and team workflow automation.
+version: "0.2.0"
+description: Official remote Linear MCP server for issue tracking, project management, cycles, and team workflow, plus curated workflow skills for sprint planning, issue triage, and project status reporting.
 author:
   name: Linear
   email: support@linear.app
@@ -14,10 +14,13 @@ tags:
   - linear
   - project-management
   - issue-tracking
+  - sprint-planning
 capabilities:
   - issues
   - projects
   - teams
+  - cycles
+  - initiatives
 auth_requirements:
   - key: linear_oauth
     type: managed_oauth
@@ -26,7 +29,7 @@ auth_requirements:
 mcps:
   - key: linear
     display_name: Linear MCP
-    description: Hidden MCP resource managed by the Linear plugin.
+    description: Official hosted Linear MCP. OAuth 2.1 + Dynamic Client Registration (already supported by Memoh OAuthService).
     transport: http
     url: https://mcp.linear.app/mcp
     auth_ref: linear_oauth
@@ -34,3 +37,13 @@ mcps:
     capabilities:
       - issues
       - projects
+skills:
+  - key: sprint-planning
+    name: Sprint Planning
+    path: ./skills/sprint-planning/
+  - key: linear-triage
+    name: Linear Triage
+    path: ./skills/linear-triage/
+  - key: project-status
+    name: Project Status
+    path: ./skills/project-status/

@@ -1,8 +1,8 @@
 schema_version: "1"
 id: github
 name: GitHub
-version: 0.1.0
-description: GitHub MCP server providing repository management, issue tracking, pull request operations, and code search capabilities.
+version: "0.2.0"
+description: Official remote GitHub MCP server for repository management, issue tracking, pull request operations, releases, and code search, plus curated workflow skills for PR review, issue triage, release notes, and repo onboarding.
 author:
   name: GitHub
   email: support@github.com
@@ -14,11 +14,14 @@ tags:
   - github
   - git
   - devtools
+  - code-review
+  - release-management
 capabilities:
   - repositories
   - issues
   - pull-requests
   - code-search
+  - releases
 auth_requirements:
   - key: github_oauth
     type: managed_oauth
@@ -29,7 +32,7 @@ auth_requirements:
 mcps:
   - key: github
     display_name: GitHub MCP
-    description: Hidden MCP resource managed by the GitHub plugin.
+    description: "Official remote GitHub MCP at api.githubcopilot.com/mcp/. Default toolset = {context, repos, issues, pull_requests, users, copilot}."
     transport: http
     url: https://api.githubcopilot.com/mcp/
     auth_ref: github_oauth
@@ -38,3 +41,16 @@ mcps:
       - repositories
       - issues
       - pull-requests
+skills:
+  - key: pr-review
+    name: PR Review
+    path: ./skills/pr-review/
+  - key: issue-triage
+    name: Issue Triage
+    path: ./skills/issue-triage/
+  - key: release-changelog
+    name: Release Changelog
+    path: ./skills/release-changelog/
+  - key: repo-onboarding
+    name: Repo Onboarding
+    path: ./skills/repo-onboarding/

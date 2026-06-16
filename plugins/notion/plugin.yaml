@@ -1,8 +1,8 @@
 schema_version: "1"
 id: notion
 name: Notion
-version: 0.1.0
-description: Official remote Notion MCP server for pages, databases, search, comments, and content management.
+version: "0.2.0"
+description: Official remote Notion MCP server for pages, databases, search, comments, and content management, plus curated workflow skills for knowledge search, meeting notes capture, and project tracker queries.
 author:
   name: Notion
   email: support@makenotion.com
@@ -14,18 +14,22 @@ tags:
   - notion
   - knowledge-base
   - productivity
+  - docs
 capabilities:
   - pages
   - databases
   - search
   - comments
+  - meeting-notes
 auth_requirements:
   - key: notion_oauth
     type: managed_oauth
+    client_ref: notion
+    scopes: []
 mcps:
   - key: notion
     display_name: Notion MCP
-    description: Official remote Notion MCP resource managed by the Notion plugin.
+    description: Official hosted Notion MCP at mcp.notion.com/mcp. OAuth 2.1 (browser-only; no bearer token support).
     transport: http
     url: https://mcp.notion.com/mcp
     auth_ref: notion_oauth
@@ -33,3 +37,13 @@ mcps:
     capabilities:
       - notion
       - knowledge-base
+skills:
+  - key: knowledge-search
+    name: Knowledge Search
+    path: ./skills/knowledge-search/
+  - key: meeting-notes
+    name: Meeting Notes
+    path: ./skills/meeting-notes/
+  - key: project-tracker
+    name: Project Tracker
+    path: ./skills/project-tracker/
