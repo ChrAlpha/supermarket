@@ -1,0 +1,51 @@
+schema_version: "1"
+id: google-drive
+name: Google Drive
+version: "0.1.0"
+description: Google Drive integration via the open-source Google Workspace MCP server (taylorwilsdon, MIT, 2.7k stars), restricted to Drive-only scopes. Bundled skills for finding documents by content and extracting summaries.
+author:
+  name: Memoh
+  email: support@memoh.ai
+icon:
+  kind: external_url
+  url: https://ssl.gstatic.com/images/branding/product/2x/drive_2020q4_48dp.png
+homepage: https://github.com/taylorwilsdon/google_workspace_mcp
+tags:
+  - google
+  - drive
+  - workspace
+  - documents
+  - knowledge
+capabilities:
+  - search
+  - read
+  - summarize
+auth_requirements:
+  - key: google_oauth
+    type: managed_oauth
+    client_ref: google
+    scopes:
+      - https://www.googleapis.com/auth/drive.readonly
+      - https://www.googleapis.com/auth/drive.file
+mcps:
+  - key: google-drive
+    display_name: Google Drive MCP
+    description: Google Workspace MCP server (taylorwilsdon/google_workspace_mcp) run as stdio via uvx. --tool-tier core limits surface; OAuth scopes restrict to Drive.
+    transport: stdio
+    command: uvx
+    args:
+      - workspace-mcp
+      - --tool-tier
+      - core
+    auth_ref: google_oauth
+    visibility: hidden
+    capabilities:
+      - drive-search
+      - drive-read
+skills:
+  - key: doc-finder
+    name: Doc Finder
+    path: ./skills/doc-finder/
+  - key: content-extract
+    name: Content Extract
+    path: ./skills/content-extract/

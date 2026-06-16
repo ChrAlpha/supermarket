@@ -1,0 +1,49 @@
+schema_version: "1"
+id: google-calendar
+name: Google Calendar
+version: "0.1.0"
+description: Google Calendar integration via the open-source nspady/google-calendar-mcp server (MIT, 1.1k stars), with skills for meeting scheduling and daily agenda briefing.
+author:
+  name: Memoh
+  email: support@memoh.ai
+icon:
+  kind: external_url
+  url: https://ssl.gstatic.com/images/branding/product/2x/calendar_2020q4_48dp.png
+homepage: https://github.com/nspady/google-calendar-mcp
+tags:
+  - google
+  - calendar
+  - scheduling
+  - productivity
+capabilities:
+  - list-events
+  - create-event
+  - find-freebusy
+  - smart-import
+auth_requirements:
+  - key: google_oauth
+    type: managed_oauth
+    client_ref: google
+    scopes:
+      - https://www.googleapis.com/auth/calendar.events
+      - https://www.googleapis.com/auth/calendar.readonly
+mcps:
+  - key: google-calendar
+    display_name: Google Calendar MCP
+    description: nspady/google-calendar-mcp run as stdio via uvx. Supports multi-account, smart imports from text. OAuth managed by Memoh OAuth service.
+    transport: stdio
+    command: uvx
+    args:
+      - google-calendar-mcp
+    auth_ref: google_oauth
+    visibility: hidden
+    capabilities:
+      - calendar-events
+      - calendar-freebusy
+skills:
+  - key: meeting-scheduler
+    name: Meeting Scheduler
+    path: ./skills/meeting-scheduler/
+  - key: agenda-brief
+    name: Agenda Brief
+    path: ./skills/agenda-brief/

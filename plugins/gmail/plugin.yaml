@@ -1,0 +1,56 @@
+schema_version: "1"
+id: gmail
+name: Gmail (Draft-Only)
+version: "0.1.0"
+description: Gmail integration via JaviEzpeleta/gmail-mcp-server, configured DRAFT-ONLY (send_email tool disabled by default; only draft creation, search, read, label management). Bundled skills for drafting replies and triaging the inbox.
+author:
+  name: Memoh
+  email: support@memoh.ai
+icon:
+  kind: external_url
+  url: https://ssl.gstatic.com/images/branding/product/2x/gmail_2020q4_48dp.png
+homepage: https://github.com/JaviEzpeleta/gmail-mcp-server
+tags:
+  - gmail
+  - google
+  - email
+  - draft
+  - safety
+capabilities:
+  - read
+  - search
+  - draft
+  - inbox-triage
+auth_requirements:
+  - key: google_oauth
+    type: managed_oauth
+    client_ref: google
+    scopes:
+      - https://www.googleapis.com/auth/gmail.compose
+      - https://www.googleapis.com/auth/gmail.readonly
+mcps:
+  - key: gmail
+    display_name: Gmail MCP (Draft-Only)
+    description: JaviEzpeleta/gmail-mcp-server run as stdio via uvx, with GMAIL_ALLOW_SEND=false env so send_email tool is disabled.
+    transport: stdio
+    command: uvx
+    args:
+      - gmail-mcp-server
+    env:
+      - key: GMAIL_ALLOW_SEND
+        description: When false, disables send_email and send_draft tools so the MCP can only create and manage drafts.
+        defaultValue: "false"
+        required: true
+    auth_ref: google_oauth
+    visibility: hidden
+    capabilities:
+      - gmail-search
+      - gmail-read
+      - gmail-draft
+skills:
+  - key: draft-reply
+    name: Draft Reply
+    path: ./skills/draft-reply/
+  - key: inbox-triage
+    name: Inbox Triage
+    path: ./skills/inbox-triage/
