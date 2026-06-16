@@ -1,0 +1,58 @@
+schema_version: "1"
+id: slack-token
+name: Slack (Token)
+version: "0.1.0"
+description: Slack integration via korotovsky/slack-mcp-server (MIT, 1.7k stars) using user-provided xoxp/xoxb tokens. Posting messages is disabled by default (SLACK_MCP_ADD_MESSAGE_TOOL must be set to enable). Bundled skills for channel summary and message search.
+author:
+  name: Memoh
+  email: support@memoh.ai
+icon:
+  kind: external_url
+  url: https://a.slack-edge.com/80588/marketing/img/meta/favicon-32.png
+homepage: https://github.com/korotovsky/slack-mcp-server
+tags:
+  - slack
+  - messaging
+  - chatops
+  - search
+capabilities:
+  - channel-search
+  - message-read
+  - thread-read
+  - reactions
+variables:
+  - key: SLACK_MCP_XOXP_TOKEN
+    description: Slack user OAuth token starting with xoxp- (issued by your Slack app's OAuth flow).
+    required: true
+    secret: true
+auth_requirements:
+  - key: slack_token
+    type: user_secret
+    variables:
+      - SLACK_MCP_XOXP_TOKEN
+mcps:
+  - key: slack
+    display_name: Slack MCP (Token)
+    description: korotovsky/slack-mcp-server run as stdio via npx. SLACK_MCP_ADD_MESSAGE_TOOL unset = read-only and reactions; posting disabled by default. User pastes xoxp- token from Slack OAuth.
+    transport: stdio
+    command: npx
+    args:
+      - "-y"
+      - slack-mcp-server@latest
+    env:
+      - key: SLACK_MCP_XOXP_TOKEN
+        description: Slack user OAuth token starting with xoxp-.
+        required: true
+        secret: true
+    auth_ref: slack_token
+    visibility: hidden
+    capabilities:
+      - slack-history
+      - slack-search
+skills:
+  - key: channel-summary
+    name: Channel Summary
+    path: "./skills/channel-summary/"
+  - key: message-search
+    name: Message Search
+    path: "./skills/message-search/"

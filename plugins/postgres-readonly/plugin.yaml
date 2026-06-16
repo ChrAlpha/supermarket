@@ -1,0 +1,59 @@
+schema_version: "1"
+id: postgres-readonly
+name: Postgres (Read-Only)
+version: "0.1.0"
+description: PostgreSQL integration via crystaldba/postgres-mcp (MIT, 2.9k stars) with --access-mode=restricted enforcing read-only via pglast SQL parser (closes the COMMIT;DROP TABLE bypass that retired the Anthropic reference server). Bundled skills for schema-aware data exploration and query authoring.
+author:
+  name: Memoh
+  email: support@memoh.ai
+icon:
+  kind: external_url
+  url: https://www.postgresql.org/favicon.ico
+homepage: https://github.com/crystaldba/postgres-mcp
+tags:
+  - postgres
+  - database
+  - sql
+  - analytics
+  - safety
+  - read-only
+capabilities:
+  - schema-inspection
+  - sql-query
+  - explain
+  - health
+variables:
+  - key: DATABASE_URI
+    description: PostgreSQL connection URI (e.g. postgresql://user:pass@host:5432/dbname). Use a dedicated read-only role for defense-in-depth.
+    required: true
+    secret: true
+auth_requirements:
+  - key: pg_secret
+    type: user_secret
+    variables:
+      - DATABASE_URI
+mcps:
+  - key: postgres
+    display_name: Postgres MCP (Read-Only)
+    description: crystaldba/postgres-mcp run as stdio via uvx with --access-mode=restricted. Uses pglast to parse and reject COMMIT/ROLLBACK/DDL/DML tokens before execution. STRONGLY recommend pairing with a dedicated read-only PostgreSQL role for defense-in-depth.
+    transport: stdio
+    command: uvx
+    args:
+      - postgres-mcp
+      - "--access-mode=restricted"
+    env:
+      - key: DATABASE_URI
+        description: PostgreSQL connection URI passed through to postgres-mcp.
+        required: true
+    auth_ref: pg_secret
+    visibility: hidden
+    capabilities:
+      - schema-inspection
+      - sql-query
+skills:
+  - key: data-explorer
+    name: Data Explorer
+    path: ./skills/data-explorer/
+  - key: query-builder
+    name: Query Builder
+    path: ./skills/query-builder/
